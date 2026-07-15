@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Click Events Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        #btn1 {
+            background-color: #667eea;
+            color: white;
+        }
+
+        #btn1:hover {
+            background-color: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        #btn2 {
+            background-color: #f093fb;
+            color: white;
+        }
+
+        #btn2:hover {
+            background-color: #d670e8;
+            transform: translateY(-2px);
+        }
+
+        #btn3 {
+            background-color: #4facfe;
+            color: white;
+        }
+
+        #btn3:hover {
+            background-color: #2e8de0;
+            transform: translateY(-2px);
+        }
+
+        #resetBtn {
+            background-color: #ff6b6b;
+            color: white;
+            margin-top: 20px;
+        }
+
+        #resetBtn:hover {
+            background-color: #ee5a52;
+            transform: translateY(-2px);
+        }
+
+        #output {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f0f0f0;
+            border-radius: 5px;
+            min-height: 100px;
+            font-size: 16px;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .event-log {
+            text-align: left;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Button Click Events Test</h1>
+        
+        <div class="button-group">
+            <button id="btn1">Button 1</button>
+            <button id="btn2">Button 2</button>
+            <button id="btn3">Button 3</button>
+            <button id="resetBtn">Reset</button>
+        </div>
+
+        <div id="output">
+            <div class="event-log">
+                <p style="margin: 0; color: #999;">Click a button to see the event log...</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let clickCount = { btn1: 0, btn2: 0, btn3: 0 };
+        const output = document.querySelector('.event-log');
+
+        function logEvent(buttonId, buttonName) {
+            clickCount[buttonId]++;
+            const timestamp = new Date().toLocaleTimeString();
+            const message = `<p style="margin: 5px 0;"><strong>${timestamp}</strong> - ${buttonName} clicked (Count: ${clickCount[buttonId]})</p>`;
+            output.innerHTML = message + output.innerHTML;
+            
+            // Keep only last 10 events
+            if (output.children.length > 10) {
+                output.removeChild(output.lastChild);
+            }
+        }
+
+        document.getElementById('btn1').addEventListener('click', function(event) {
+            logEvent('btn1', 'Button 1');
+            console.log('Button 1 clicked', event);
+        });
+
+        document.getElementById('btn2').addEventListener('click', function(event) {
+            logEvent('btn2', 'Button 2');
+            console.log('Button 2 clicked', event);
+        });
+
+        document.getElementById('btn3').addEventListener('click', function(event) {
+            logEvent('btn3', 'Button 3');
+            console.log('Button 3 clicked', event);
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', function(event) {
+            clickCount = { btn1: 0, btn2: 0, btn3: 0 };
+            output.innerHTML = '<p style="margin: 0; color: #999;">Event log cleared.</p>';
+            console.log('Reset clicked', event);
+        });
+    </script>
+</body>
+</html>
